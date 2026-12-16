@@ -22,7 +22,7 @@ const projects = [
         imageUrl: '/img/plaza.jpg',
         hoverVideo: '/img/hover/plaza.mp4',
         gallery: [
-            { original: '/img/plaza.jpg', type: 'image' },
+            { original: '/img/plazaWide.mp4', type: 'video' },
         ],
         verticalVideo: {
             original: '/img/broadcast.mp4',
@@ -188,6 +188,25 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
     imageUrl: '/img/kin1.jpg',
     },
     {
+    id: 1,
+    title: 'Morning Light',
+    roleTitle: 'Creative Technologist/Score Composer',
+    links: [{link: 'https://www.instagram.com/chachafestival/?hl=en', text: 'Cha Cha Fest Instagram'}, {link: 'https://interiordesign.net/designwire/highlights-from-new-yorks-cha-cha-festival/#:~:text=Oolong%20Tea%20House%3A%20Morning%20Light%20by%20Aaron%20Santiago%20%26%20Michaela%20Ternasky%2DHolland&text=Michaela%20Ternasky%2DHolland-,Oolong%20Tea%20House.,-Visual%20artists%20Aaron', text: 'Press from Interior Design Magazine'}],
+    techUsed: 'Javascript, Tone.js, Socket.io, OpenAI GPT, Touchdesigner, Ableton',
+    description: 'An immersive installation surrounding the ancient art of tea leaf reading. Participants place down their tea cup and are offered divine wisdom in return.',
+    details: "This installation was presented at the Cha Cha Festival in New York City that celebrates tea and its rituals. Within the WSA building, the installation was designed to create a meditative space where participants could seek guidance through the ritual of tea leaf reading. My role involved composing the score for the installation, and working closely with head Artist Aaron Santiago. I utilized Tone.js for the audio synthesis and Socket.io to handle real-time communication between the installation's components. We used OpenAI's GPT model to provide dynamic and personalized responses based on the tea leaves' patterns. which allowed for a seamless blend of audio and visual elements, enhancing the overall experience.",
+    imageUrl: '/img/morningLight.jpg',
+    hoverVideo: '/img/hover/morningLight.mp4',
+    swapVideoAndGallery: true,
+    gallery: [
+      {original: "/img/ml2.jpg", type: "image"},
+      {original: "/img/ml1.jpg", type: "image"},
+      {original: "/img/ml3.jpg", type: "image"},
+      {original: "/img/ml4.jpg", type: "image"},
+     ],
+    video: [{original: `/img/mlVideo.mp4`, type: "video"}]
+    },
+    {
         id: -4,
         title: 'Artifice: nodes:ii',
         roleTitle: 'Technical Director',
@@ -272,6 +291,8 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
         <br><br>
         The piece launched on October 7, 2025 on the five-channel LED walls of the LIRR's Grand Central Madison terminal, each screen seventeen feet wide and over seven feet high, as part of MTA Arts & Design's yearlong celebration of forty years of public art. It ran every six minutes through March 2026, inviting commuters to pause and sit with stories of departure, arrival, resilience, and cultural perseverance.`,
         imageUrl: '/img/gullah.jpg',
+        hoverVideo: '/img/hover/gullah.mp4',
+        imagePosition: '28% 50%',
         gallery: [
             { original: '/img/gullah3.jpg', type: 'image' },
             { original: '/img/gullah1.jpg', type: 'image' },
@@ -299,25 +320,6 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
             { original: '/img/field1.jpg', type: 'image' },
         ],
     },
-  { 
-    id: 1, 
-    title: 'Morning Light', 
-    roleTitle: 'Creative Technologist/Score Composer',
-    links: [{link: 'https://www.instagram.com/chachafestival/?hl=en', text: 'Cha Cha Fest Instagram'}, {link: 'https://interiordesign.net/designwire/highlights-from-new-yorks-cha-cha-festival/#:~:text=Oolong%20Tea%20House%3A%20Morning%20Light%20by%20Aaron%20Santiago%20%26%20Michaela%20Ternasky%2DHolland&text=Michaela%20Ternasky%2DHolland-,Oolong%20Tea%20House.,-Visual%20artists%20Aaron', text: 'Press from Interior Design Magazine'}],
-    techUsed: 'Javascript, Tone.js, Socket.io, OpenAI GPT, Touchdesigner, Ableton',
-    description: 'An immersive installation surrounding the ancient art of tea leaf reading. Participants place down their tea cup and are offered divine wisdom in return.', 
-    details: "This installation was presented at the Cha Cha Festival in New York City that celebrates tea and its rituals. Within the WSA building, the installation was designed to create a meditative space where participants could seek guidance through the ritual of tea leaf reading. My role involved composing the score for the installation, and working closely with head Artist Aaron Santiago. I utilized Tone.js for the audio synthesis and Socket.io to handle real-time communication between the installation's components. We used OpenAI's GPT model to provide dynamic and personalized responses based on the tea leaves' patterns. which allowed for a seamless blend of audio and visual elements, enhancing the overall experience.",
-    imageUrl: '/img/morningLight.jpg',
-    hoverVideo: '/img/hover/morningLight.mp4',
-    swapVideoAndGallery: true,
-    gallery: [
-      {original: "/img/ml2.jpg", type: "image"}, 
-      {original: "/img/ml1.jpg", type: "image"}, 
-      {original: "/img/ml3.jpg", type: "image"}, 
-      {original: "/img/ml4.jpg", type: "image"},
-     ],
-    video: [{original: `/img/mlVideo.mp4`, type: "video"}]
-  },
   { 
     id: 2, 
     title: 'Under The Radar: A Room of One\'s Own', 
