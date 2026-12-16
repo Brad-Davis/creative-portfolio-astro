@@ -1,6 +1,8 @@
 
 ---
 // Projects component
+// Optional per-project modal setting:
+//   swapVideoAndGallery: true  — places the project's `video` above Overview and moves `gallery` to the end
 const projects = [
     {
         id: -10,
@@ -18,9 +20,15 @@ const projects = [
         <br><br>
         The work was co-commissioned by Lincoln Center for the Performing Arts and PS21, with artists supported in part by Onassis ONX, and was developed in residency through Lincoln Center's Collider Fellowship and the Harvard Radcliffe Institute for Advanced Study. Foundational forms in the work were developed in association with Annie Saunders and POINT.A, and it features "Slow With Horns / Run For Your Life" by Dan Deacon. Tickets were free and the show was staged outdoors for all ages, with no two days and no two audiences alike.`,
         imageUrl: '/img/plaza.jpg',
+        hoverVideo: '/img/hover/plaza.mp4',
         gallery: [
             { original: '/img/plaza.jpg', type: 'image' },
         ],
+        verticalVideo: {
+            original: '/img/broadcast.mp4',
+            poster: '/img/broadcastPoster.jpg',
+            caption: 'BROAD/CAST & PLAZA Reel',
+        },
     },
     {
         id: -9,
@@ -42,26 +50,40 @@ const projects = [
         gallery: [
             { original: '/img/recurrence.mp4', type: 'video' },
         ],
+        verticalVideo: {
+            original: '/img/recurrenceReel.mp4',
+            poster: '/img/recurrenceReelPoster.jpg',
+            caption: 'Installation Reel',
+        },
         video: [{ original: 'https://www.youtube.com/embed/JbVkGY0t_nk', type: 'youtube' }],
     },
     {
-        id: -6,
-        title: 'FIELD',
-        roleTitle: 'Creative Technologist/App Developer',
-        techUsed: 'Mobile App Development, Extended Reality, Geolocation, Synchronized Audio, Producer Hub',
-        links: [
-            { link: 'https://ps21chatham.org/event/andrew-schneider-field/', text: 'PS21 Event Page' },
-            { link: 'https://www.andrewjs.com/', text: 'Andrew Schneider' },
-        ],
-        description: 'A world premiere extended reality performance by OBIE Award-winning artist Andrew Schneider, staged across the open grounds of PS21 and delivered to every audience member through their own phone and headphones.',
-        details: `<i>FIELD</i> premiered at PS21 in Chatham, NY in September 2026 as the centerpiece of Commonground, the center's annual free festival of large-scale contemporary performance. Co-commissioned by Lincoln Center for the Performing Arts and PS21, the piece is about presence, coincidence, synchronicity, and the gravity of shared public space, specifically what we notice, what we miss, and what only becomes visible when enough people are paying attention at the same time.
+        id: -3,
+        title: 'Get Outta My Room',
+        roleTitle: 'Artist',
+        techUsed: 'Javascript, Three.js, Score Composition, Blender, LLMs, OpenAI GPT',
+        links: [{link: "https://www.onx.studio/onx-programming/onxscreens", text: "ONX Screens"}],
+        description: 'An immersive video game installation displayed at ONX Screens that explores the fears of early adulthood as the protagonist searches for a place, a community, and an understanding in a judgmental, jobless landscape.',
+        details: `Get Outta My Room is a project I created from the ground up, developing the concept, original score, and technical systems that bring the piece to life. The work examines the tension between solitude and societal acceptance, and the ways a childhood bedroom holds memory, fear, and the friction of growing up.
         <br><br>
-        There is no proscenium here. The stage is an open hillside and the audience is the scenography. I worked as a creative technologist and app developer on the experience, building out the mobile application that every attendee carries into the field with them. The app is what holds hundreds of separate phones inside one shared moment, keeping audio and cues aligned across the crowd so that the piece can address the group and the individual at once.
+        Drawing on themes that run through much of my practice, specifically alienation, queerness, and nostalgia, this piece treats the protagonist's childhood bedroom as an increasingly hostile space, where they are forced to confront their own familial fears alongside the memories of their own childhood.
         <br><br>
-        The show was developed in residency through Lincoln Center's Collider Fellowship and the Harvard Radcliffe Institute for Advanced Study, with foundational forms developed in association with POINT.A, a collaboration between Annie Saunders and Andrew Schneider.`,
-        imageUrl: '/img/field1.jpg',
+        The work was developed over the course of a year, and was presented at ONX Screens in New York City in June 2026.`,
+        imageUrl: '/img/getOutta1.png',
+        hoverVideo: '/img/hover/getOutta.mp4',
+        swapVideoAndGallery: true,
         gallery: [
-            { original: '/img/field1.jpg', type: 'image' },
+            { original: '/img/getOutta1.png', type: 'image' },
+            { original: '/img/getOutta2.png', type: 'image' },
+            { original: '/img/getOutta3.jpg', type: 'image' },
+            { original: '/img/getOutta4.jpg', type: 'image' },
+        ],
+        video: [
+            {
+                original: '/img/getOuttaMyRoomEditV1.mp4',
+                poster: '/img/getOuttaVideoPoster.jpg',
+                type: 'video',
+            },
         ],
     },
     {
@@ -78,6 +100,8 @@ const projects = [
         <br><br>
         Director Andrew Thomas Huang built the video around Eartheater's own dressage riding, transforming her into a centaur mother-goddess moving between the farm and the sky. I contributed VFX work on the piece in TouchDesigner, developing the treatments that push the footage out of documentary and into the mythic register the video lives in.`,
         imageUrl: '/img/waspInTheFig.jpg',
+        hoverVideo: '/img/hover/eartheater.mp4',
+        swapVideoAndGallery: true,
         gallery: [
             { original: '/img/waspInTheFig.jpg', type: 'image' },
             { original: '/img/wasp1.jpg', type: 'image' },
@@ -86,7 +110,83 @@ const projects = [
         ],
         video: [{ original: 'https://www.youtube.com/embed/pcHI5d5ZK7w', type: 'youtube' }],
     },
+    { 
+    id: 0, 
+    title: 'Tribeca Immersive 2025', 
+    roleTitle: 'Technical Floor Manager',
+    links: [{link: 'https://tribecafilm.com/festival/immersive', text: 'Festival Guide'}, {link: 'https://www.onx.studio/onx-programming/tribeca-immersive-2025', text: 'ONX Guide'}, {link: 'https://agog.org/tribeca-immersive-2025/', text: 'Agog Guide'}, {link: 'https://www.cbsnews.com/news/2025-tribeca-festival-virtual-reality-augmented-reality-exhibitions/', text: 'CBS News Press'}],
+    techUsed: 'VR, XR, AR, Touchdesigner, Arduino, Haptic Immersive Suits, Omnidirectional Audio, Multi-Projection Mapping',
+    description: 'An immersive exhibition of VR, XR, and AR experiences presented at the Tribeca Film Festival. 11 Installations lined the halls of a massive space in the heart of New York\'s Financial District.', 
+    details: `Described as a “genre-defying exhibition,” this collection of eleven immersive experiences marked the culmination of a year-long collaboration with ONX Onassis. I served as Technical Floor Manager, overseeing the setup, maintenance, and takedown of this large-scale production. My responsibilities included ensuring the technical integrity of all installations, which spanned a wide range of mediums and technologies. These involved extensive use of TouchDesigner, Arduino, VR/XR/AR systems, haptic immersive suits, omnidirectional audio, and complex multi-projection mapping—including a projector suspended 30 feet in the air, casting imagery onto a life-sized loom.
+<br><br>
+This exhibition attracted thousands, of attendees and garnered press coverage from outlets including CBS News, New York Theater, Surface Magazine, and Variety. Beyond its scale and visibility, the project demanded both detailed artist management and rapid, real-time troubleshooting. Challenges ranged from recovering after an unexpected power surge that disabled multiple computers, to navigating faulty Arduino hardware, maintaining delicate haptic suits, and ensuring the daily technical stability of each installation. This experience represented a true culmination of the emerging technologies I have been deeply engaged with—spanning interactive systems, immersive media, and responsive environments.`,
+    imageUrl: '/img/tribecaImmersive.webp',
+    hoverVideo: '/img/hover/tribeca.mp4',
+    swapVideoAndGallery: true,
+    gallery: [
+      {original: "/img/ti1.webp", type: "image"}, 
+      {original: "/img/ti2.webp", type: "image"}, 
+      {original: "/img/ti3.webp", type: "image"}, 
+      {original: "/img/ti4.webp", type: "image"},
+     ],
+     video: [{original: "/img/tribecaImmersive.mp4", type: "video"}]
+  },
+    {
+        id: -2,
+        title: 'We Have No Need of Other Worlds',
+        roleTitle: 'Technical Director',
+        techUsed: 'Ableton, Resolume, LED Pulse, LED Matrix, TouchDesigner, Live A/V Mixing Engineering, Omnidirectional Audio',
+        links: [{link: "https://utrfest.org/program/we-have-no-need/", text: "Under The Radar Festival"}, {link: "https://www.onx.studio/onx-programming/utr-2026-we-have-no-need-of-other-worlds-we-need-mirrors-by-graham-sack", text: "Onassis ONX"},{link: "https://therecs.co.uk/we-have-no-need-of-other-worlds-we-need-mirrors/", text: "The Recs Review"}],
+        description: 'A live theater performance by Graham Sack that explores the creators final evening with his late father by dwelving into his old notebook with dreamlike visuals on a 3D Volumetric Display from LED Pulse.',
+        details: `This performance was presented at the Under The Radar Festival within Onassis ONX\'s new Downtown Manhattan Gallery with the full title, <i>We Have No Need of Other Worlds (We Need Mirrors)</i>. As technical director, I was responsible for the install and smooth operation of the Volumetric LED Display, the 12 point spatial-audio system, the theatrical lighting, and the cueing system of the performance throughout it\'s run. 
+        <br><br>
+        This theatrical experience which was developed over the month and a half leading up to the show was created in tandem with the technology that surrounded the performer. It was truly a harrowing artistic and technical undertaking, requiring the most complex TouchDesigner system I've ever implemented which communicated directly with the EOS lighting system, which controlled 12 theatrical lights,
+        an Ableton file, which routed spatialized audio to 12 individual speakers mounted around the space, and, most importantly, with Resolume on a separate computer which controlled the visuals on the volumetric display.
+        ` ,
+        imageUrl: '/img/mirrors1.jpg',
+        hoverVideo: '/img/hover/mirrors.mp4',
+        swapVideoAndGallery: true,
+        gallery: [
+            {original: "img/mirrors1.jpg", type: "image"},
+            {original: "img/mirrors2.jpg", type: "image"},
+            {original: "img/mirrors3.jpg", type: "image"},
+            {original: "img/mirrors4.jpg", type: "image"},
+        ],
+        video: [
+            {
+                original: '/img/mirrorsTrailer.mp4',
+                poster: '/img/mirrorsTrailerPoster.jpg',
+                type: 'video',
+            },
+        ],
+    },
 
+    {
+        id: -1,
+        title: 'KIN: A Festival of Memory and Imagination',
+        roleTitle: 'Technical Floor Manager',
+        techUsed: 'XR, AR, A/V Engineering, Touchdesigner, MadMapper,  Omnidirectional Audio, Multi-Projection Mapping',
+        links: [{link: 'https://www.kinfolktech.org/', text: 'Kinfolk Tech Website'}, 
+        {link: "https://www.kinfolktech.org/exhibitions/kin-festival", text: "Kinfolk Festival"}, 
+        {link: "https://www.nytimes.com/2025/10/29/arts/design/james-baldwin-ai-typewriter.html", text: "NY Times Press"},
+        {link: "https://agog.org/event/kin-a-festival-of-memory-and-imagination/", text: "Agog Guide"},
+     ],
+      description: 'An immersive AR exhibition with Kinfolk that transformed Downtown Manhattan\'s WSA building into living archives, honoring underrepresented historical figures through digital monuments and interactive storytelling.',
+     gallery: [
+        {original: "/img/kin1.jpg", type: "image"},
+        {original: "/img/kin2.jpg", type: "image"},
+        {original: "/img/kin3.png", type: "image"},
+        {original: "/img/kin4.webp", type: "image"},
+     ] ,
+     details: `
+    Kinfolk is an immersive AR exhibition that transforms spaces into living archives, honoring underrepresented historical figures through digital monuments and interactive storytelling.
+    <br><br>
+    I served as Technical Floor Manager, overseeing the setup, maintenance, and takedown of this large-scale production. My responsibilities included ensuring the technical integrity of all installations, which spanned a wide range of mediums and technologies. These involved extensive use of TouchDesigner, Arduino, XR/AR systems, omnidirectional audio, and complex multi-projection mapping.
+    <br><br>
+    This exhibition attracted thousands, of attendees and garnered press coverage from New York Times. Beyond its scale and visibility, the project demanded both detailed artist management and rapid, real-time troubleshooting.
+    `,
+    imageUrl: '/img/kin1.jpg',
+    },
     {
         id: -4,
         title: 'Artifice: nodes:ii',
@@ -102,30 +202,36 @@ const projects = [
         <br><br>
         As Technical Director, I was responsible for the installation and execution of the show, integrating works spanning bio-art, sound, interactive media, and creative science into the ONX space, as well as running live A/V mixing and visuals for every performance. The showcase gathered unreleased work, prototypes, and working methods from practitioners across New York's new media landscape, treating the exhibition as both a laboratory and a stage.`,
         imageUrl: '/img/nodes.webp',
+        hoverVideo: '/img/hover/nodes.mp4',
         gallery: [
             { original: '/img/hero-nodesii.mp4', type: 'video' },
         ],
     },
     {
-        id: -3,
-        title: 'Get Out of My Room',
-        roleTitle: 'Artist',
-        techUsed: 'Javascript, Three.js, Score Composition, Blender, LLMs, OpenAI GPT',
-        links: [{link: "https://www.onx.studio/onx-programming/onxscreens", text: "ONX Screens"}],
-        description: 'An immersive video game installation displayed at ONX Screens that explores the fears of early adulthood as the protagonist searches for a place, a community, and an understanding in a judgmental, jobless landscape.',
-        details: `Get Out of My Room is a project I created from the ground up, developing the concept, original score, and technical systems that bring the piece to life. The work examines the tension between solitude and societal acceptance, and the ways a childhood bedroom holds memory, fear, and the friction of growing up.
-        <br><br>
-        Drawing on themes that run through much of my practice, specifically alienation, queerness, and nostalgia, this piece treats the protagonist's childhood bedroom as an increasingly hostile space, where they are forced to confront their own familial fears alongside the memories of their own childhood.
-        <br><br>
-        The work was developed over the course of a year, and was presented at ONX Screens in New York City in June 2026.`,
-        imageUrl: '/img/getOutta1.png',
-        gallery: [
-            { original: '/img/getOutta1.png', type: 'image' },
-            { original: '/img/getOutta2.png', type: 'image' },
-            { original: '/img/getOutta3.jpg', type: 'image' },
-            { original: '/img/getOutta4.jpg', type: 'image' },
+        id: -11,
+        title: 'Fras Fest 2026',
+        roleTitle: 'Head Organizer / Creator',
+        techUsed: 'Ableton, Live Mixing, Lighting Design, Event Production, Live Visuals',
+        links: [
+            { link: 'https://partiful.com/e/vWDEqX9Zi3D86rL0jIfT', text: 'Event Page (Partiful)' },
+            { link: 'https://www.not-forgot.com/', text: 'NFG Collective (NotForGot)' },
+            { link: 'https://www.instagram.com/frasfest/', text: 'Fras Fest Instagram' },
         ],
-        // video: [{ original: '/img/getOuttaMyRoomLoopSCORE.mp4', type: 'video' }],
+        description: 'The 2026 edition of Fras Fest—Fras Fest On Tour—bringing N.F.G. Collective\'s genre-defying DIY music festival to Sanger Hall in Sunnyside, Queens for an end-of-summer night of live sets, vendors, and community.',
+        details: `<i>Fras Fest On Tour</i> was the 2026 return of Fras Fest, presented by N.F.G. Collective on August 30, 2026 at Sanger Hall in Sunnyside, Queens. After launching the original festival upstate in 2025, this edition brought the spirit of Fras Fest back into New York City to close out the summer with a genre-defying bill of DIY artists from across the Northeast.
+        <br><br>
+        I led the organization and production of the show alongside N.F.G. Collective, curating a night where live sets, local vendors, and visual artists collided under one roof. The flyer was designed by longtime collaborator Viola He (v10101a).`,
+        imageUrl: '/img/frasFest2026.jpg',
+        imagePosition: '50% 18%',
+        hoverVideo: '/img/hover/frasFest2026.mp4',
+        swapVideoAndGallery: true,
+        gallery: [],
+        video: [
+            {
+                original: '/img/nfgSetFras2026.mp4',
+                type: 'video',
+            },
+        ],
     },
     {
         id: -8,
@@ -144,6 +250,7 @@ const projects = [
         <br><br>
         Anakwe's practice has been supported by MacDowell, BAM, The Kitchen, Lincoln Center, and NYSCA/NYFA, and she is a 2025 Henry Hewes Design Award recipient for her sound design on Wole Soyinka's <i>The Swamp Dwellers</i> at Theatre for a New Audience.`,
         imageUrl: '/img/sensorium.jpg',
+        hoverVideo: '/img/hover/sensorium.mp4',
         gallery: [
             { original: '/img/sensorium.mp4', type: 'video' },
         ],
@@ -173,70 +280,25 @@ const projects = [
         ],
     },
     {
-        id: -2,
-        title: 'We Have No Need of Other Worlds',
-        roleTitle: 'Technical Director',
-        techUsed: 'Ableton, Resolume, LED Pulse, LED Matrix, TouchDesigner, Live A/V Mixing Engineering, Omnidirectional Audio',
-        links: [{link: "https://utrfest.org/program/we-have-no-need/", text: "Under The Radar Festival"}, {link: "https://www.onx.studio/onx-programming/utr-2026-we-have-no-need-of-other-worlds-we-need-mirrors-by-graham-sack", text: "Onassis ONX"},{link: "https://therecs.co.uk/we-have-no-need-of-other-worlds-we-need-mirrors/", text: "The Recs Review"}],
-        description: 'A live theater performance by Graham Sack that explores the creators final evening with his late father by dwelving into his old notebook with dreamlike visuals on a 3D Volumetric Display from LED Pulse.',
-        details: `This performance was presented at the Under The Radar Festival within Onassis ONX\'s new Downtown Manhattan Gallery with the full title, <i>We Have No Need of Other Worlds (We Need Mirrors)</i>. As technical director, I was responsible for the install and smooth operation of the Volumetric LED Display, the 12 point spatial-audio system, the theatrical lighting, and the cueing system of the performance throughout it\'s run. 
+        id: -6,
+        title: 'FIELD',
+        roleTitle: 'Creative Technologist/App Developer',
+        techUsed: 'Mobile App Development, Extended Reality, Geolocation, Synchronized Audio, Producer Hub',
+        links: [
+            { link: 'https://ps21chatham.org/event/andrew-schneider-field/', text: 'PS21 Event Page' },
+            { link: 'https://www.andrewjs.com/', text: 'Andrew Schneider' },
+        ],
+        description: 'A world premiere extended reality performance by OBIE Award-winning artist Andrew Schneider, staged across the open grounds of PS21 and delivered to every audience member through their own phone and headphones.',
+        details: `<i>FIELD</i> premiered at PS21 in Chatham, NY in September 2026 as the centerpiece of Commonground, the center's annual free festival of large-scale contemporary performance. Co-commissioned by Lincoln Center for the Performing Arts and PS21, the piece is about presence, coincidence, synchronicity, and the gravity of shared public space, specifically what we notice, what we miss, and what only becomes visible when enough people are paying attention at the same time.
         <br><br>
-        This theatrical experience which was developed over the month and a half leading up to the show was created in tandem with the technology that surrounded the performer. It was truly a harrowing artistic and technical undertaking, requiring the most complex TouchDesigner system I've ever implemented which communicated directly with the EOS lighting system, which controlled 12 theatrical lights,
-        an Ableton file, which routed spatialized audio to 12 individual speakers mounted around the space, and, most importantly, with Resolume on a separate computer which controlled the visuals on the volumetric display.
-        ` ,
-        imageUrl: '/img/mirrors1.jpg',
+        There is no proscenium here. The stage is an open hillside and the audience is the scenography. I worked as a creative technologist and app developer on the experience, building out the mobile application that every attendee carries into the field with them. The app is what holds hundreds of separate phones inside one shared moment, keeping audio and cues aligned across the crowd so that the piece can address the group and the individual at once.
+        <br><br>
+        The show was developed in residency through Lincoln Center's Collider Fellowship and the Harvard Radcliffe Institute for Advanced Study, with foundational forms developed in association with POINT.A, a collaboration between Annie Saunders and Andrew Schneider.`,
+        imageUrl: '/img/field1.jpg',
         gallery: [
-            {original: "img/mirrors1.jpg", type: "image"},
-            {original: "img/mirrors2.jpg", type: "image"},
-            {original: "img/mirrors3.jpg", type: "image"},
-            {original: "img/mirrors4.jpg", type: "image"},
-        ]
+            { original: '/img/field1.jpg', type: 'image' },
+        ],
     },
-    {
-        id: -1,
-        title: 'KIN: A Festival of Memory and Imagination',
-        roleTitle: 'Technical Floor Manager',
-        techUsed: 'XR, AR, A/V Engineering, Touchdesigner, MadMapper,  Omnidirectional Audio, Multi-Projection Mapping',
-        links: [{link: 'https://www.kinfolktech.org/', text: 'Kinfolk Tech Website'}, 
-        {link: "https://www.kinfolktech.org/exhibitions/kin-festival", text: "Kinfolk Festival"}, 
-        {link: "https://www.nytimes.com/2025/10/29/arts/design/james-baldwin-ai-typewriter.html", text: "NY Times Press"},
-        {link: "https://agog.org/event/kin-a-festival-of-memory-and-imagination/", text: "Agog Guide"},
-     ],
-      description: 'An immersive AR exhibition with Kinfolk that transformed Downtown Manhattan\'s WSA building into living archives, honoring underrepresented historical figures through digital monuments and interactive storytelling.',
-     gallery: [
-        {original: "/img/kin1.jpg", type: "image"},
-        {original: "/img/kin2.jpg", type: "image"},
-        {original: "/img/kin3.png", type: "image"},
-        {original: "/img/kin4.webp", type: "image"},
-     ] ,
-     details: `
-    Kinfolk is an immersive AR exhibition that transforms spaces into living archives, honoring underrepresented historical figures through digital monuments and interactive storytelling.
-    <br><br>
-    I served as Technical Floor Manager, overseeing the setup, maintenance, and takedown of this large-scale production. My responsibilities included ensuring the technical integrity of all installations, which spanned a wide range of mediums and technologies. These involved extensive use of TouchDesigner, Arduino, XR/AR systems, omnidirectional audio, and complex multi-projection mapping.
-    <br><br>
-    This exhibition attracted thousands, of attendees and garnered press coverage from New York Times. Beyond its scale and visibility, the project demanded both detailed artist management and rapid, real-time troubleshooting.
-    `,
-    imageUrl: '/img/kin1.jpg',
-    },
-   { 
-    id: 0, 
-    title: 'Tribeca Immersive 2025', 
-    roleTitle: 'Technical Floor Manager',
-    links: [{link: 'https://tribecafilm.com/festival/immersive', text: 'Festival Guide'}, {link: 'https://www.onx.studio/onx-programming/tribeca-immersive-2025', text: 'ONX Guide'}, {link: 'https://agog.org/tribeca-immersive-2025/', text: 'Agog Guide'}, {link: 'https://www.cbsnews.com/news/2025-tribeca-festival-virtual-reality-augmented-reality-exhibitions/', text: 'CBS News Press'}],
-    techUsed: 'VR, XR, AR, Touchdesigner, Arduino, Haptic Immersive Suits, Omnidirectional Audio, Multi-Projection Mapping',
-    description: 'An immersive exhibition of VR, XR, and AR experiences presented at the Tribeca Film Festival. 11 Installations lined the halls of a massive space in the heart of New York\'s Financial District.', 
-    details: `Described as a “genre-defying exhibition,” this collection of eleven immersive experiences marked the culmination of a year-long collaboration with ONX Onassis. I served as Technical Floor Manager, overseeing the setup, maintenance, and takedown of this large-scale production. My responsibilities included ensuring the technical integrity of all installations, which spanned a wide range of mediums and technologies. These involved extensive use of TouchDesigner, Arduino, VR/XR/AR systems, haptic immersive suits, omnidirectional audio, and complex multi-projection mapping—including a projector suspended 30 feet in the air, casting imagery onto a life-sized loom.
-<br><br>
-This exhibition attracted thousands, of attendees and garnered press coverage from outlets including CBS News, New York Theater, Surface Magazine, and Variety. Beyond its scale and visibility, the project demanded both detailed artist management and rapid, real-time troubleshooting. Challenges ranged from recovering after an unexpected power surge that disabled multiple computers, to navigating faulty Arduino hardware, maintaining delicate haptic suits, and ensuring the daily technical stability of each installation. This experience represented a true culmination of the emerging technologies I have been deeply engaged with—spanning interactive systems, immersive media, and responsive environments.`,
-    imageUrl: '/img/tribecaImmersive.webp',
-    gallery: [
-      {original: "/img/ti1.webp", type: "image"}, 
-      {original: "/img/ti2.webp", type: "image"}, 
-      {original: "/img/ti3.webp", type: "image"}, 
-      {original: "/img/ti4.webp", type: "image"},
-     ],
-     video: [{original: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DLaW8p1glzm/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DLaW8p1glzm/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin: auto; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DLaW8p1glzm/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Tribeca (@tribeca)</a></p></div></blockquote>`, type: "instagram"}]
-  },
   { 
     id: 1, 
     title: 'Morning Light', 
@@ -246,6 +308,8 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
     description: 'An immersive installation surrounding the ancient art of tea leaf reading. Participants place down their tea cup and are offered divine wisdom in return.', 
     details: "This installation was presented at the Cha Cha Festival in New York City that celebrates tea and its rituals. Within the WSA building, the installation was designed to create a meditative space where participants could seek guidance through the ritual of tea leaf reading. My role involved composing the score for the installation, and working closely with head Artist Aaron Santiago. I utilized Tone.js for the audio synthesis and Socket.io to handle real-time communication between the installation's components. We used OpenAI's GPT model to provide dynamic and personalized responses based on the tea leaves' patterns. which allowed for a seamless blend of audio and visual elements, enhancing the overall experience.",
     imageUrl: '/img/morningLight.jpg',
+    hoverVideo: '/img/hover/morningLight.mp4',
+    swapVideoAndGallery: true,
     gallery: [
       {original: "/img/ml2.jpg", type: "image"}, 
       {original: "/img/ml1.jpg", type: "image"}, 
@@ -267,6 +331,8 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
     This piece was presented at the Under The Radar Festival in New York City staring and created by my longtime friend and collaborator, Viola He. We worked together to build a soundscape and composition that reflected the playful gravity of the piece. 
     I worked as the Technical Director for the piece and the show Runway which also was shown at the festival, and was responsible for the live mixing of the piece.`,
     imageUrl: '/img/roomOfOnesOwn.jpg',
+    hoverVideo: '/img/hover/room.mp4',
+    swapVideoAndGallery: true,
     gallery: [
       {original: "/img/room3.jpg", type: "image"}, 
       {original: "/img/room2.jpg", type: "image"}, 
@@ -275,7 +341,7 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
   },
   { 
     id: 3, 
-    title: 'Fras Fest', 
+    title: 'Fras Fest 2025', 
     roleTitle: 'Head Organizer/Creator',
     techUsed: 'Ableton, Lighting Design, Live Mixing',
     description: "A music festival showcasing amazing artists from across the northeastern music scene working alongside technical artists to create a one of a kind experience.", 
@@ -286,12 +352,43 @@ This exhibition attracted thousands, of attendees and garnered press coverage fr
     The festival was a huge success and not only were we able to showcase the amazing artists that attended, but we are confirmed to be back for 2026! Excited to make Fras Fest a yearly event and continue to present the best of the northeast's music scene.
     `,
     imageUrl: '/img/frasFest.jpg',
+    hoverVideo: '/img/hover/frasFest.mp4',
     links: [{link: "https://www.instagram.com/frasfest/", text: "Fras Fest Instagram"}, {link: "https://www.sassafrasruins.com/", text: "Our Venue"}],
     gallery: [
       {original: "/img/ff1.jpg", type: "image"}, 
       {original: "/img/ff2.jpg", type: "image"}, 
       {original: "/img/ff3.mov", type: "video"},
      ],
+  },
+  {
+    id: 10,
+    title: 'Internet Friends 4ever',
+    roleTitle: 'Organizer / Performer / Co-Creator',
+    techUsed: 'Ableton, Live Performance, Live Mixing, Event Production, Audio-Visual Direction',
+    links: [
+      { link: 'https://partiful.com/e/VeuTIsTCfr7JsBgBSLG1', text: 'Event Page (Partiful)' },
+      { link: 'https://distrokid.com/hyperfollow/v10101abradleycd/internet-friends-2', text: 'Internet Friends 4ever EP' },
+      { link: 'https://distrokid.com/hyperfollow/bradleycd/piss?ref=release', text: 'Listen to "PISS!"' },
+    ],
+    description: 'An audiovisual EP release party and live show celebrating Internet Friends 4ever with v10101a, bringing together live music, real-time visuals, and custom lighting in Brooklyn.',
+    details: `<i>Internet Friends 4ever</i> was the live release party for my collaborative EP with Viola He (v10101a) on August 15, 2024, doubling as a send-off show before Viola moved to Shanghai. Presented with telos.haus, it was the largest show I had organized up to that point, packing out the room with over a hundred friends, musicians, and visual artists for a night built around live sets and wall-to-wall computer visuals.
+    <br><br>
+    I co-organized the event and performed as Bradley CD alongside v10101a on a bill featuring Kaylee AM & Dave Langston and DJ BOBI. Live visuals were performed throughout the night by elkkkk, Rob Ruth, Yilin Zhang, and kastakila, with lighting design by s4y and flyer art by jordan300dpi.
+    <br><br>
+    Below is live footage from my set performing "PISS!"—a chaotic drum-and-bass and punk track from my album <i>Thinking of Leaving</i>—set against the night's live projections.`,
+    imageUrl: '/img/internetFriends.jpg',
+    hoverVideo: '/img/hover/pissLive.mp4',
+    swapVideoAndGallery: true,
+    gallery: [
+      { original: '/img/internetFriends.jpg', type: 'image' },
+    ],
+    video: [
+      {
+        original: '/img/pissLive.mp4',
+        poster: '/img/pissLivePoster.jpg',
+        type: 'video',
+      },
+    ],
   },
   {
     id: 9,
@@ -397,28 +494,43 @@ const discarded =  [
                 class="project-card"
                 data-project-id={project.id}
             >
-                {/\.(mp4|webm|mov)$/i.test(project.imageUrl) ? (
-                    <video
-                        style="border-radius: 8px;"
-                        src={project.imageUrl}
-                        poster={project.posterUrl}
-                        class="project-image"
-                        data-project-trigger={project.id}
-                        autoplay
-                        loop
-                        muted
-                        playsinline
-                        preload="metadata"
-                    />
-                ) : (
-                    <img 
-                        style="border-radius: 8px;"
-                        src={project.imageUrl} 
-                        alt={project.title} 
-                        class="project-image"
-                        data-project-trigger={project.id}
-                    />
-                )}
+                <div class="project-media">
+                    {/\.(mp4|webm|mov)$/i.test(project.imageUrl) ? (
+                        <video
+                            src={project.imageUrl}
+                            poster={project.posterUrl}
+                            class="project-image"
+                            data-project-trigger={project.id}
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="metadata"
+                        />
+                    ) : (
+                        <>
+                            <img 
+                                style={project.imagePosition ? `object-position: ${project.imagePosition};` : undefined}
+                                src={project.imageUrl} 
+                                alt={project.title} 
+                                class="project-image"
+                                data-project-trigger={project.id}
+                            />
+                            {project.hoverVideo && (
+                                <video
+                                    data-hover-video-src={project.hoverVideo}
+                                    style={project.hoverVideoPosition ? `object-position: ${project.hoverVideoPosition};` : undefined}
+                                    class="project-hover-video"
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="none"
+                                    aria-hidden="true"
+                                />
+                            )}
+                        </>
+                    )}
+                </div>
                 
                 <div class="project-text">
                     <h3 data-project-trigger={project.id}>{project.title}</h3>
@@ -453,9 +565,16 @@ const discarded =  [
                 <div id="modal-gallery" class="modal-gallery">
                     <!-- Gallery images will be inserted here -->
                 </div>
-                <h2>Overview</h2>
-                <div id="modal-details" class="modal-details">
-                    <!-- Detailed description will be inserted here -->
+                <div id="modal-overview-section" class="modal-overview-section">
+                    <div class="modal-overview-text">
+                        <h2>Overview</h2>
+                        <div id="modal-details" class="modal-details">
+                            <!-- Detailed description will be inserted here -->
+                        </div>
+                    </div>
+                    <div id="modal-vertical-video" class="modal-vertical-video">
+                        <!-- Vertical 9:16 video will be inserted here -->
+                    </div>
                 </div>
                 <div id="modal-video" class="modal-video">
                     <!-- Video will be inserted here -->
@@ -493,19 +612,21 @@ const discarded =  [
         color: white;
     }
 
-    .project-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 
-            0 10px 25px rgba(0, 0, 0, 0.15),
-            0 20px 40px rgba(0, 0, 0, 0.08),
-            0 0 0 1px rgba(0, 0, 0, 0.05);
-    }
+    @media (hover: hover) and (pointer: fine) {
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.15),
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+        }
 
-    :global(.dark) .project-card:hover {
-        box-shadow: 
-            0 10px 25px rgba(255, 255, 255, 0.2),
-            0 20px 40px rgba(255, 255, 255, 0.1),
-            0 0 0 1px rgba(255, 255, 255, 0.1);
+        :global(.dark) .project-card:hover {
+            box-shadow: 
+                0 10px 25px rgba(255, 255, 255, 0.2),
+                0 20px 40px rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
     }
 
     .projects-grid {
@@ -527,13 +648,36 @@ const discarded =  [
 
     /* Locked to the 3:2 the majority of the artwork is shot at, so every card's
        media is the same height and the titles line up across the row. */
-    .project-image {
+    .project-media {
+        position: relative;
         width: 100%;
         aspect-ratio: 3 / 2;
+        border-radius: 8px;
+        overflow: hidden;
+        clip-path: inset(0 round 8px);
+        margin-bottom: 15px;
+    }
+
+    .project-image,
+    .project-hover-video {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         display: block;
-        border-radius: 8px;
-        margin-bottom: 15px;
+    }
+
+    .project-hover-video {
+        position: absolute;
+        inset: -1px;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+    }
+
+    .project-hover-video.is-playing {
+        opacity: 1;
     }
 
     .project-text {
@@ -746,6 +890,18 @@ const discarded =  [
             object-fit: contain;
         }
 
+        :global(.modal-video-frame) {
+            max-width: 80vw;
+            width: auto;
+        }
+
+        :global(.video-unmute-btn) {
+            top: 10px;
+            right: 10px;
+            padding: 6px 11px;
+            font-size: 0.8rem;
+        }
+
     
     }
 
@@ -795,6 +951,67 @@ const discarded =  [
         padding-bottom: 20px;
     }
 
+    /* Overview + vertical 9:16 video editorial split */
+    .modal-overview-section {
+        margin-top: 20px;
+    }
+
+    .modal-overview-section.has-vertical-video {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(260px, 31%, 340px);
+        gap: 40px;
+        align-items: center;
+        padding-bottom: 24px;
+    }
+
+    .modal-overview-section.has-vertical-video h2 {
+        margin-top: 0;
+    }
+
+    .modal-overview-section.has-vertical-video :global(.modal-details) {
+        padding-bottom: 0;
+    }
+
+    .modal-vertical-video {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    :global(.modal-vertical-frame) {
+        position: relative;
+        width: 100%;
+        max-width: min(340px, calc(68vh * 9 / 16));
+        margin: 0 auto;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    :global(.dark) :global(.modal-vertical-frame) {
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    :global(.modal-vertical-video-media) {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: contain;
+        background: #000;
+    }
+
+    :global(.modal-vertical-caption) {
+        margin: 10px 0 0;
+        font-size: 0.85rem;
+        opacity: 0.65;
+        text-align: center;
+        letter-spacing: 0.02em;
+    }
+
     /* Modal Gallery styles */
     .modal-gallery {
         width: 100%;
@@ -813,14 +1030,124 @@ const discarded =  [
         width: 100%;
     }
 
+    :global(.modal-video-frame) {
+        position: relative;
+        margin: 20px auto 40px;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    :global(.dark) :global(.modal-video-frame) {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
     :global(.modal-video video),
     :global(.modal-video-media) {
         display: block;
         margin: 20px auto 40px;
-        max-height: 81vh;
-        width: auto;
-        max-width: 100%;
+        max-height: 75vh;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 10px;
+        background: #000;
         object-fit: contain;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    :global(.modal-video-frame .modal-video-media) {
+        margin: 0;
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    :global(.dark) :global(.modal-video video),
+    :global(.dark) :global(.modal-video-media) {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    :global(.dark) :global(.modal-video-frame .modal-video-media) {
+        border: none;
+        box-shadow: none;
+    }
+
+    :global(.modal-gallery .gallery-video-frame),
+    :global(#modal-gallery .gallery-video-frame) {
+        position: relative;
+        width: fit-content;
+        max-width: 80%;
+        max-height: 75vh;
+        margin: 0 auto;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #000;
+    }
+
+    :global(.gallery-video-frame .gallery-video) {
+        display: block;
+        max-height: 75vh;
+        max-width: 100% !important;
+        width: auto;
+        height: auto;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    :global(.video-unmute-btn) {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        cursor: pointer;
+        transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    :global(.video-unmute-btn:hover) {
+        background: rgba(0, 0, 0, 0.9);
+        border-color: rgba(255, 255, 255, 0.55);
+        transform: translateY(-1px);
+    }
+
+    :global(.video-unmute-btn.is-hidden) {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.96);
+    }
+
+    :global(.video-unmute-btn svg) {
+        display: block;
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+    }
+
+    /* ManifontGroteskBook sits slightly high in its em-box; nudge down for optical centering */
+    :global(.video-unmute-btn span) {
+        display: inline-block;
+        line-height: 1;
+        transform: translateY(1.5px);
     }
 
     :global(.modal-video blockquote),
@@ -841,6 +1168,8 @@ const discarded =  [
         max-width: 900px;
         aspect-ratio: 16 / 9;
         margin: 20px auto 40px;
+        border-radius: 10px;
+        overflow: hidden;
     }
 
     :global(.modal-video-embed iframe) {
@@ -853,19 +1182,45 @@ const discarded =  [
         border: 0;
     }
 
+    /* Swapped modal layout: video above Overview, gallery at the end */
+    .modal-body.swap-video-gallery .modal-video {
+        padding-bottom: 0;
+    }
+
+    .modal-body.swap-video-gallery :global(.modal-video-frame),
+    .modal-body.swap-video-gallery :global(.modal-video video),
+    .modal-body.swap-video-gallery :global(.modal-video-media),
+    .modal-body.swap-video-gallery :global(.modal-video-embed),
+    .modal-body.swap-video-gallery :global(.modal-video blockquote),
+    .modal-body.swap-video-gallery :global(.modal-video > iframe) {
+        margin-bottom: 10px;
+    }
+
+    .modal-body.swap-video-gallery :global(.modal-video-frame .modal-video-media) {
+        margin-bottom: 0;
+    }
+
+    .modal-body.swap-video-gallery :global(.modal-video .instagram-media) {
+        margin-bottom: 10px !important;
+    }
+
+    .modal-body.swap-video-gallery .modal-gallery {
+        padding-bottom: 40px;
+    }
+
     :global(.modal-gallery .image-gallery) {
         padding-top: 20px;
         position: relative;
         width: 100%;
         display: flex;
         flex-direction: column;
-        width: 100%;
         align-items: center;
     }
 
-    .modal-gallery .gallery-media,
-    #modal-gallery .gallery-media {
-        width: 80%;
+    :global(.modal-gallery .gallery-media),
+    :global(#modal-gallery .gallery-media) {
+        width: auto;
+        max-width: 80%;
         height: auto;
         border-radius: 8px;
         max-height: 60vh;
@@ -875,10 +1230,10 @@ const discarded =  [
     }
 
     /* Specific styles for videos */
-    .modal-gallery .gallery-video,
-    #modal-gallery .gallery-video {
+    :global(.modal-gallery .gallery-video),
+    :global(#modal-gallery .gallery-video) {
         background: black;
-        max-height: 81vh;
+        max-height: 75vh;
         width: auto;
         max-width: 100%;
         object-fit: contain;
@@ -886,29 +1241,29 @@ const discarded =  [
 
     /* If media height exceeds 50vh, reduce width to maintain better proportions */
     @media (max-height: 800px) {
-        .modal-gallery .gallery-media,
-        #modal-gallery .gallery-media {
-            width: 70%;
+        :global(.modal-gallery .gallery-media),
+        :global(#modal-gallery .gallery-media) {
+            max-width: 70%;
         }
     }
 
     @media (max-height: 600px) {
-        .modal-gallery .gallery-media,
-        #modal-gallery .gallery-media {
-            width: 60%;
+        :global(.modal-gallery .gallery-media),
+        :global(#modal-gallery .gallery-media) {
+            max-width: 60%;
         }
     }
 
     /* For very tall media (portrait orientation), reduce width */
-    .modal-gallery .gallery-media.tall-image,
-    #modal-gallery .gallery-media.tall-image {
-        width: 60%;
+    :global(.modal-gallery .gallery-media.tall-image),
+    :global(#modal-gallery .gallery-media.tall-image) {
+        max-width: 60%;
     }
 
     /* For extremely tall media, reduce width even more */
-    .modal-gallery .gallery-media.very-tall-image,
-    #modal-gallery .gallery-media.very-tall-image {
-        width: 50%;
+    :global(.modal-gallery .gallery-media.very-tall-image),
+    :global(#modal-gallery .gallery-media.very-tall-image) {
+        max-width: 50%;
     }
 
     :global(.modal-gallery .gallery-controls),
@@ -1004,24 +1359,43 @@ const discarded =  [
             max-height: 40vh;
         }
 
-        .modal-gallery .gallery-media,
-        #modal-gallery .gallery-media {
-            max-height: 40vh;
-            width: 90%;
+        .modal-overview-section.has-vertical-video {
+            grid-template-columns: 1fr;
+            gap: 24px;
         }
 
-        .modal-gallery .gallery-video,
-        #modal-gallery .gallery-video {
-            max-height: 81vh;
+        :global(.modal-vertical-frame) {
+            max-width: min(340px, 85vw, calc(72vh * 9 / 16));
+        }
+
+        :global(.modal-gallery .gallery-media),
+        :global(#modal-gallery .gallery-media) {
+            max-height: 45vh;
+            max-width: 90%;
+        }
+
+        :global(.modal-gallery .gallery-video),
+        :global(#modal-gallery .gallery-video) {
+            max-height: 75vh;
             width: auto;
             max-width: 90%;
         }
 
+        :global(.modal-gallery .gallery-video-frame),
+        :global(#modal-gallery .gallery-video-frame) {
+            max-height: 75vh;
+            max-width: 90%;
+        }
+
+        :global(.gallery-video-frame .gallery-video) {
+            max-width: 100%;
+        }
+
         /* For mobile, if the viewport is very short, reduce width further */
         @media (max-height: 500px) {
-            .modal-gallery .gallery-media,
-            #modal-gallery .gallery-media {
-                width: 70%;
+            :global(.modal-gallery .gallery-media),
+            :global(#modal-gallery .gallery-media) {
+                max-width: 70%;
             }
         }
 
@@ -1038,6 +1412,183 @@ const discarded =  [
 <script define:vars={{ projects }}>
     console.log(projects);
     let currentGalleryIndex = {};
+    let openProjectId = null;
+    let modalVideoObserver = null;
+    const hoverVideoStoppers = [];
+    let cancelMobileFocus = () => {};
+    let scheduleMobileFocusCheck = () => {};
+
+    const prefersReducedMotion = () =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pauseAllHoverVideos() {
+        cancelMobileFocus();
+        hoverVideoStoppers.forEach(stop => stop(true));
+    }
+
+    function disconnectModalVideoObserver() {
+        if (modalVideoObserver) {
+            modalVideoObserver.disconnect();
+            modalVideoObserver = null;
+        }
+    }
+
+    const UNMUTE_ICON_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    `;
+
+    function createUnmuteButtonHtml(startHidden = false) {
+        const hiddenAttrs = startHidden ? ' is-hidden" aria-hidden="true" tabindex="-1' : '"';
+        return `<button type="button" class="video-unmute-btn${hiddenAttrs} aria-label="Unmute video">${UNMUTE_ICON_SVG}<span>Unmute</span></button>`;
+    }
+
+    function detectVideoAudio(video) {
+        if (typeof video.mozHasAudio === 'boolean') {
+            return video.mozHasAudio;
+        }
+        if (video.audioTracks && video.audioTracks.length !== undefined) {
+            return video.audioTracks.length > 0;
+        }
+        if (typeof video.webkitAudioDecodedByteCount === 'number') {
+            if (video.webkitAudioDecodedByteCount > 0) return true;
+            if (video.currentTime > 0.35) return false;
+            return null;
+        }
+        return true;
+    }
+
+    function buildYouTubeEmbedUrl(rawUrl, shouldAutoplay) {
+        try {
+            const url = new URL(rawUrl);
+            url.searchParams.set('rel', '0');
+            url.searchParams.set('playsinline', '1');
+            if (shouldAutoplay && !prefersReducedMotion()) {
+                url.searchParams.set('autoplay', '1');
+                url.searchParams.set('mute', '1');
+            }
+            return url.toString();
+        } catch {
+            return rawUrl;
+        }
+    }
+
+    function muteOtherModalVideos(activeVideo) {
+        const modal = document.getElementById('project-modal');
+        if (!modal) return;
+        modal.querySelectorAll('video').forEach(v => {
+            if (v !== activeVideo && !v.muted) {
+                v.muted = true;
+            }
+        });
+    }
+
+    function wireMutedAutoplay(video, unmuteBtn, { autoplayNow = false, observeCallbacks = null, verifyAudioTrack = false } = {}) {
+        if (!video) return;
+
+        let dismissed = false;
+
+        const hideBtn = (permanently = true) => {
+            if (permanently) dismissed = true;
+            if (!unmuteBtn) return;
+            unmuteBtn.classList.add('is-hidden');
+            unmuteBtn.setAttribute('aria-hidden', 'true');
+            unmuteBtn.tabIndex = -1;
+        };
+
+        const showBtn = () => {
+            if (dismissed || !unmuteBtn || !video.muted) return;
+            unmuteBtn.classList.remove('is-hidden');
+            unmuteBtn.removeAttribute('aria-hidden');
+            unmuteBtn.tabIndex = 0;
+        };
+
+        if (prefersReducedMotion()) {
+            video.muted = false;
+            video.removeAttribute('autoplay');
+            hideBtn();
+            video.addEventListener('volumechange', () => {
+                if (!video.muted && video.volume > 0) {
+                    muteOtherModalVideos(video);
+                }
+            });
+            return;
+        }
+
+        video.muted = true;
+
+        if (unmuteBtn) {
+            unmuteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                muteOtherModalVideos(video);
+                video.muted = false;
+                if (video.volume === 0) video.volume = 1;
+                if (video.paused) {
+                    video.play().catch(() => {});
+                }
+                hideBtn();
+            });
+        }
+
+        video.addEventListener('volumechange', () => {
+            if (!video.muted && video.volume > 0) {
+                muteOtherModalVideos(video);
+                hideBtn();
+            }
+        });
+
+        if (verifyAudioTrack && unmuteBtn) {
+            const checkAudio = () => {
+                if (dismissed) return;
+                const hasAudio = detectVideoAudio(video);
+                if (hasAudio === true) {
+                    showBtn();
+                    video.removeEventListener('loadedmetadata', checkAudio);
+                    video.removeEventListener('loadeddata', checkAudio);
+                    video.removeEventListener('timeupdate', checkAudio);
+                } else if (hasAudio === false) {
+                    hideBtn();
+                    video.removeEventListener('loadedmetadata', checkAudio);
+                    video.removeEventListener('loadeddata', checkAudio);
+                    video.removeEventListener('timeupdate', checkAudio);
+                }
+            };
+            video.addEventListener('loadedmetadata', checkAudio);
+            video.addEventListener('loadeddata', checkAudio);
+            video.addEventListener('timeupdate', checkAudio);
+        }
+
+        let hasAttemptedAutoplay = false;
+        const startMutedPlayback = () => {
+            if (hasAttemptedAutoplay) return;
+            hasAttemptedAutoplay = true;
+            video.muted = true;
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch((err) => {
+                    // Only if browser/power-saving explicitly blocks muted autoplay, unmute so a manual tap plays with sound.
+                    if (err && err.name === 'NotAllowedError' && video.paused) {
+                        video.muted = false;
+                        hideBtn();
+                    }
+                });
+            }
+        };
+
+        video.addEventListener('play', () => {
+            hasAttemptedAutoplay = true;
+        }, { once: true });
+
+        if (autoplayNow) {
+            startMutedPlayback();
+        } else if (observeCallbacks && modalVideoObserver) {
+            observeCallbacks.set(video, startMutedPlayback);
+            modalVideoObserver.observe(video);
+        }
+    }
     
     const checkImageAspectRatio = (img) => {
         // Wait for image to load completely
@@ -1068,13 +1619,14 @@ const discarded =  [
         // Wait for video metadata to load completely
         if (video.readyState >= 1) { // HAVE_METADATA
             const aspectRatio = video.videoWidth / video.videoHeight;
+            const target = video.closest('.gallery-video-frame') || video;
             
             // If aspect ratio is less than 1, it's a portrait video
             // If aspect ratio is less than 0.7, it's a very tall portrait video
             if (aspectRatio < 0.7) {
-                video.classList.add('very-tall-image');
+                target.classList.add('very-tall-image');
             } else if (aspectRatio < 1) {
-                video.classList.add('tall-image');
+                target.classList.add('tall-image');
             }
             
             // Also check if the video height would be too large relative to viewport
@@ -1082,8 +1634,8 @@ const discarded =  [
             const maxAllowedHeight = viewportHeight * 0.6; // 60vh
             
             if (video.videoHeight > maxAllowedHeight && aspectRatio < 1.2) {
-                if (!video.classList.contains('very-tall-image')) {
-                    video.classList.add('tall-image');
+                if (!target.classList.contains('very-tall-image')) {
+                    target.classList.add('tall-image');
                 }
             }
         }
@@ -1098,6 +1650,10 @@ const discarded =  [
         
         const modal = document.getElementById('project-modal');
         if (!modal) return;
+
+        pauseAllHoverVideos();
+        disconnectModalVideoObserver();
+        const reducedMotion = prefersReducedMotion();
         
         // Populate modal content
         const modalTitle = document.getElementById('modal-title');
@@ -1148,15 +1704,82 @@ const discarded =  [
             }
         }
 
-        // Video
+        // Vertical 9:16 Video (paired beside Overview on desktop)
+        const modalOverviewSection = document.getElementById('modal-overview-section');
+        const modalVerticalVideo = document.getElementById('modal-vertical-video');
+        if (modalOverviewSection && modalVerticalVideo) {
+            if (project.verticalVideo) {
+                const posterAttr = project.verticalVideo.poster ? ` poster="${project.verticalVideo.poster}"` : '';
+                const captionHtml = project.verticalVideo.caption
+                    ? `<p class="modal-vertical-caption">${project.verticalVideo.caption}</p>`
+                    : '';
+                modalVerticalVideo.innerHTML = `
+                    <div class="modal-vertical-frame">
+                        <video
+                            src="${project.verticalVideo.original}"${posterAttr}
+                            controls
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            class="modal-vertical-video-media"
+                        >
+                            Your browser does not support the video tag.
+                        </video>
+                        ${createUnmuteButtonHtml()}
+                    </div>
+                    ${captionHtml}
+                `;
+                modalVerticalVideo.style.display = 'flex';
+                modalOverviewSection.classList.add('has-vertical-video');
+            } else {
+                modalVerticalVideo.innerHTML = '';
+                modalVerticalVideo.style.display = 'none';
+                modalOverviewSection.classList.remove('has-vertical-video');
+            }
+        }
+
+        const modalBody = modal.querySelector('.modal-body');
         const modalVideo = document.getElementById('modal-video');
+        const modalGallery = document.getElementById('modal-gallery');
+        const swapMedia = Boolean(project.swapVideoAndGallery);
+
+        // Reorder video and gallery before populating them so embedded iframes don't reload
+        if (modalBody && modalGallery && modalOverviewSection && modalVideo) {
+            modalBody.classList.toggle('swap-video-gallery', swapMedia);
+            if (swapMedia) {
+                modalBody.insertBefore(modalVideo, modalOverviewSection);
+                modalBody.appendChild(modalGallery);
+            } else {
+                modalBody.insertBefore(modalGallery, modalOverviewSection);
+                modalBody.appendChild(modalVideo);
+            }
+        }
+
+        // Video
         if (modalVideo) {
             if (project.video && project.video.length > 0) {
                 if (project.video[0].type === 'video') {
-                    modalVideo.innerHTML = `<video src="${project.video[0].original}" controls class="modal-video-media"></video>`;
+                    const posterAttr = project.video[0].poster ? ` poster="${project.video[0].poster}"` : '';
+                    const preloadAttr = swapMedia && !reducedMotion ? 'auto' : 'metadata';
+                    modalVideo.innerHTML = `
+                        <div class="modal-video-frame">
+                            <video
+                                src="${project.video[0].original}"${posterAttr}
+                                controls
+                                muted
+                                loop
+                                playsinline
+                                preload="${preloadAttr}"
+                                class="modal-video-media"
+                            ></video>
+                            ${createUnmuteButtonHtml()}
+                        </div>
+                    `;
                     modalVideo.style.display = 'flex';
                 } else if (project.video[0].type === 'youtube') {
-                    modalVideo.innerHTML = `<div class="modal-video-embed"><iframe src="${project.video[0].original}" title="${project.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+                    const embedSrc = buildYouTubeEmbedUrl(project.video[0].original, swapMedia);
+                    modalVideo.innerHTML = `<div class="modal-video-embed"><iframe src="${embedSrc}" title="${project.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
                     modalVideo.style.display = 'flex';
                 } else if (project.video[0].type === 'instagram') {
                     modalVideo.innerHTML = project.video[0].original;
@@ -1183,14 +1806,15 @@ const discarded =  [
                     }
                 }
             } else {
+                modalVideo.innerHTML = '';
                 modalVideo.style.display = 'none';
             }
         }
         
         // Gallery
-        const modalGallery = document.getElementById('modal-gallery');
         if (modalGallery) {
             if (project.gallery && project.gallery.length > 0) {
+                modalGallery.style.display = 'flex';
                 currentGalleryIndex[projectId] = 0;
                 const galleryHtml = `
                     <div class="image-gallery">
@@ -1199,22 +1823,27 @@ const discarded =  [
                             const displayStyle = index === 0 ? 'display: block; border-radius: 8px; max-width: 80%;' : 'display: none; border-radius: 8px; max-width: 80%;';
                             
                             if (mediaType === 'video') {
-                                // Only the visible first slide autoplays; muted is required for browsers to allow it.
-                                const autoplayAttrs = index === 0 ? 'autoplay loop playsinline' : '';
-                                return `<video 
-                                    src="${media.original}" 
-                                    class="gallery-media gallery-video"
+                                // Only the visible first slide autoplays immediately; muted is required for browsers to allow it.
+                                const autoplayAttrs = index === 0 && !reducedMotion ? 'autoplay loop playsinline' : 'loop playsinline';
+                                return `<div
+                                    class="gallery-media gallery-video-frame"
                                     style="${displayStyle}"
                                     data-gallery="${projectId}"
                                     data-index="${index}"
-                                    controls
-                                    muted
-                                    ${autoplayAttrs}
-                                    preload="metadata"
-                                    onloadedmetadata="checkVideoAspectRatio(this)"
                                 >
-                                    Your browser does not support the video tag.
-                                </video>`;
+                                    <video 
+                                        src="${media.original}" 
+                                        class="gallery-video"
+                                        controls
+                                        muted
+                                        ${autoplayAttrs}
+                                        preload="metadata"
+                                        onloadedmetadata="checkVideoAspectRatio(this)"
+                                    >
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    ${createUnmuteButtonHtml(true)}
+                                </div>`;
                             } else {
                                 return `<img 
                                     src="${media.original}" 
@@ -1240,11 +1869,6 @@ const discarded =  [
                 `;
                 modalGallery.innerHTML = galleryHtml;
                 
-                // Debug: Log the created elements
-                console.log('Gallery HTML created:', galleryHtml);
-                console.log('Gallery controls found:', modalGallery.querySelector('.gallery-controls'));
-                console.log('Gallery buttons found:', modalGallery.querySelectorAll('.gallery-prev, .gallery-next'));
-                
                 // Add gallery event listeners
                 if (project.gallery.length > 1) {
                     const prevBtn = modalGallery.querySelector('.gallery-prev');
@@ -1265,24 +1889,66 @@ const discarded =  [
                     }
                 }
             } else {
-                // Show main project image if no gallery
-                modalGallery.innerHTML = `
-                    <div class="image-gallery">
-                        
-                    </div>
-                `;
-                //<img src="${project.imageUrl}" alt="${project.title}" class="gallery-media gallery-image" style="display: block;" onload="checkImageAspectRatio(this)" />
+                modalGallery.innerHTML = '';
+                modalGallery.style.display = 'none';
             }
         }
         
         // Show modal
         modal.classList.add('active');
+        openProjectId = projectId;
         document.body.style.overflow = 'hidden'; // Prevent background scroll
+
+        // Set up muted autoplay + unmute pills once the modal is visible
+        const modalContent = modal.querySelector('.modal-content');
+        const observeCallbacks = new WeakMap();
+        if (modalContent && 'IntersectionObserver' in window) {
+            modalVideoObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        const cb = observeCallbacks.get(entry.target);
+                        if (cb) cb();
+                        observer.unobserve(entry.target);
+                    });
+                },
+                { root: modalContent, threshold: 0.3 }
+            );
+        }
+
+        const primaryVideo = modalVideo ? modalVideo.querySelector('video') : null;
+        const primaryUnmuteBtn = modalVideo ? modalVideo.querySelector('.video-unmute-btn') : null;
+        if (primaryVideo) {
+            wireMutedAutoplay(primaryVideo, primaryUnmuteBtn, {
+                autoplayNow: swapMedia,
+                observeCallbacks: swapMedia ? null : observeCallbacks,
+            });
+        }
+
+        const verticalVideoEl = modalVerticalVideo ? modalVerticalVideo.querySelector('video') : null;
+        const verticalUnmuteBtn = modalVerticalVideo ? modalVerticalVideo.querySelector('.video-unmute-btn') : null;
+        if (verticalVideoEl) {
+            wireMutedAutoplay(verticalVideoEl, verticalUnmuteBtn, {
+                autoplayNow: false,
+                observeCallbacks,
+            });
+        }
+
+        if (modalGallery) {
+            modalGallery.querySelectorAll('.gallery-video-frame').forEach((frame) => {
+                const vid = frame.querySelector('video');
+                const btn = frame.querySelector('.video-unmute-btn');
+                const isFirstSlide = frame.getAttribute('data-index') === '0';
+                wireMutedAutoplay(vid, btn, { autoplayNow: isFirstSlide, verifyAudioTrack: true });
+            });
+        }
     }
     
     function closeModal() {
         const modal = document.getElementById('project-modal');
         if (modal) {
+            disconnectModalVideoObserver();
+
             // Pause all videos in the modal before closing
             const videos = modal.querySelectorAll('video');
             videos.forEach(video => {
@@ -1295,6 +1961,28 @@ const discarded =  [
             if (modalVideo) {
                 modalVideo.innerHTML = '';
                 modalVideo.style.display = 'none';
+            }
+
+            const modalGallery = document.getElementById('modal-gallery');
+            if (modalGallery) {
+                modalGallery.innerHTML = '';
+                modalGallery.style.display = 'none';
+            }
+
+            const modalBody = modal.querySelector('.modal-body');
+            if (modalBody) {
+                modalBody.classList.remove('swap-video-gallery');
+            }
+
+            const modalVerticalVideo = document.getElementById('modal-vertical-video');
+            if (modalVerticalVideo) {
+                modalVerticalVideo.innerHTML = '';
+                modalVerticalVideo.style.display = 'none';
+            }
+
+            const modalOverviewSection = document.getElementById('modal-overview-section');
+            if (modalOverviewSection) {
+                modalOverviewSection.classList.remove('has-vertical-video');
             }
 
             const modalDetails = document.getElementById('modal-details');
@@ -1310,7 +1998,9 @@ const discarded =  [
             }
             
             modal.classList.remove('active');
+            openProjectId = null;
             document.body.style.overflow = ''; // Restore background scroll
+            scheduleMobileFocusCheck();
 
             
         }
@@ -1334,8 +2024,9 @@ const discarded =  [
             if (media.classList.contains('gallery-media')) {
                 media.style.display = 'none';
                 // Pause videos when hiding them
-                if (media.tagName === 'VIDEO') {
-                    media.pause();
+                const videoEl = media.tagName === 'VIDEO' ? media : media.querySelector('video');
+                if (videoEl) {
+                    videoEl.pause();
                 }
             }
         });
@@ -1344,6 +2035,10 @@ const discarded =  [
         const newMedia = document.querySelector(`[data-gallery="${galleryId}"][data-index="${newIndex}"]`);
         if (newMedia) {
             newMedia.style.display = 'block';
+            const videoEl = newMedia.tagName === 'VIDEO' ? newMedia : newMedia.querySelector('video');
+            if (videoEl && !prefersReducedMotion()) {
+                videoEl.play().catch(() => {});
+            }
         }
         
         // Update counter
@@ -1355,6 +2050,308 @@ const discarded =  [
     
     // Initialize when DOM is ready
     document.addEventListener('DOMContentLoaded', () => {
+        // Hover-to-play (desktop) and scroll-focus (touch) silent video previews
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const conn = navigator.connection;
+        const isLowBandwidth = Boolean(
+            conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')
+        );
+        const canPrewarm = supportsHover && !reducedMotionQuery.matches && !isLowBandwidth;
+
+        const attachHoverSrc = (video, preloadMode) => {
+            const src = video.getAttribute('data-hover-video-src');
+            if (!src) return false;
+            video.preload = preloadMode;
+            if (!video.getAttribute('src')) {
+                video.src = src;
+            }
+            return true;
+        };
+
+        const cardControllers = [];
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            const video = card.querySelector('.project-hover-video');
+            if (!video) return;
+
+            const media = card.querySelector('.project-media') || card;
+            let isActive = false;
+            let pauseTimeout = null;
+
+            const stop = (immediate = false) => {
+                isActive = false;
+                video.classList.remove('is-playing');
+                if (pauseTimeout) {
+                    clearTimeout(pauseTimeout);
+                    pauseTimeout = null;
+                }
+                const finishStop = () => {
+                    if (!isActive) {
+                        video.pause();
+                        if (video.readyState > 0) {
+                            video.currentTime = 0;
+                        }
+                    }
+                    pauseTimeout = null;
+                };
+                if (immediate) {
+                    finishStop();
+                } else {
+                    pauseTimeout = setTimeout(finishStop, 350);
+                }
+            };
+
+            const play = () => {
+                if (reducedMotionQuery.matches || document.hidden || openProjectId !== null) return;
+                if (isActive) return;
+
+                isActive = true;
+                if (pauseTimeout) {
+                    clearTimeout(pauseTimeout);
+                    pauseTimeout = null;
+                }
+
+                if (!attachHoverSrc(video, 'auto')) {
+                    isActive = false;
+                    return;
+                }
+
+                video.muted = true;
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        if (isActive) {
+                            video.classList.add('is-playing');
+                        } else {
+                            video.pause();
+                        }
+                    }).catch(() => {
+                        // Ignore AbortError or autoplay blocks (e.g. iOS Low Power Mode);
+                        // static thumbnail remains cleanly visible.
+                        isActive = false;
+                        video.classList.remove('is-playing');
+                    });
+                }
+            };
+
+            hoverVideoStoppers.push(stop);
+
+            video.addEventListener('playing', () => {
+                if (isActive) {
+                    video.classList.add('is-playing');
+                }
+            });
+
+            const controller = { card, media, video, play, stop };
+            cardControllers.push(controller);
+
+            if (supportsHover) {
+                card.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType === 'touch' || reducedMotionQuery.matches) return;
+                    play();
+                });
+
+                card.addEventListener('pointerleave', () => stop(false));
+            }
+        });
+
+        // After initial page load, quietly warm metadata for visible cards on desktop
+        // so hover playback starts almost immediately without slowing down page load.
+        if (canPrewarm && cardControllers.length > 0 && 'IntersectionObserver' in window) {
+            const startWarming = () => {
+                const warmObserver = new IntersectionObserver(
+                    (entries, observer) => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            const video = entry.target.querySelector('.project-hover-video');
+                            if (video && !video.getAttribute('src')) {
+                                attachHoverSrc(video, 'metadata');
+                            }
+                            observer.unobserve(entry.target);
+                        });
+                    },
+                    { rootMargin: '150px 0px' }
+                );
+                cardControllers.forEach(({ card }) => warmObserver.observe(card));
+            };
+
+            if (document.readyState === 'complete') {
+                startWarming();
+            } else {
+                window.addEventListener('load', startWarming, { once: true });
+            }
+        }
+
+        // Scroll-driven center-focus autoplay on touch devices (one active card at a time)
+        if (!supportsHover && !isLowBandwidth && cardControllers.length > 0 && 'IntersectionObserver' in window) {
+            const MOBILE_FOCUS_DELAY_MS = 150;
+            const MIN_VISIBLE_RATIO = 0.5;
+
+            const controllerByCard = new Map(cardControllers.map(c => [c.card, c]));
+            const visibleControllers = new Set();
+            let activeController = null;
+            let pendingController = null;
+            let focusTimer = null;
+            let rafId = null;
+
+            const clearPendingFocus = () => {
+                if (focusTimer) {
+                    clearTimeout(focusTimer);
+                    focusTimer = null;
+                }
+                pendingController = null;
+            };
+
+            cancelMobileFocus = () => {
+                clearPendingFocus();
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                activeController = null;
+            };
+
+            const evaluateMobileFocus = () => {
+                rafId = null;
+
+                if (reducedMotionQuery.matches || document.hidden || openProjectId !== null) {
+                    clearPendingFocus();
+                    if (activeController) {
+                        activeController.stop(true);
+                        activeController = null;
+                    }
+                    return;
+                }
+
+                const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+                const viewportCenter = viewportHeight / 2;
+
+                let bestController = null;
+                let bestDistance = Infinity;
+
+                visibleControllers.forEach(controller => {
+                    const rect = controller.media.getBoundingClientRect();
+                    if (rect.height <= 0) return;
+
+                    const visibleTop = Math.max(rect.top, 0);
+                    const visibleBottom = Math.min(rect.bottom, viewportHeight);
+                    const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+                    const visibleRatio = visibleHeight / rect.height;
+
+                    if (visibleRatio < MIN_VISIBLE_RATIO) return;
+
+                    const mediaCenter = rect.top + rect.height / 2;
+                    const distance = Math.abs(mediaCenter - viewportCenter);
+                    if (distance < bestDistance) {
+                        bestDistance = distance;
+                        bestController = controller;
+                    }
+                });
+
+                if (activeController && activeController !== bestController) {
+                    activeController.stop(false);
+                    activeController = null;
+                }
+
+                if (!bestController) {
+                    clearPendingFocus();
+                    return;
+                }
+
+                if (bestController === activeController) {
+                    clearPendingFocus();
+                    return;
+                }
+
+                if (pendingController === bestController) {
+                    return;
+                }
+
+                // Debounce starting a new card's playback so fast fling-scrolling doesn't
+                // trigger unnecessary video fetches for cards the user flies past.
+                clearPendingFocus();
+                pendingController = bestController;
+                focusTimer = setTimeout(() => {
+                    focusTimer = null;
+                    const target = pendingController;
+                    pendingController = null;
+                    if (!target || reducedMotionQuery.matches || document.hidden || openProjectId !== null) {
+                        return;
+                    }
+                    if (!visibleControllers.has(target)) return;
+                    if (activeController && activeController !== target) {
+                        activeController.stop(false);
+                    }
+                    activeController = target;
+                    target.play();
+                }, MOBILE_FOCUS_DELAY_MS);
+            };
+
+            scheduleMobileFocusCheck = () => {
+                if (rafId !== null) return;
+                rafId = requestAnimationFrame(evaluateMobileFocus);
+            };
+
+            const mobileObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        const controller = controllerByCard.get(entry.target);
+                        if (!controller) return;
+                        if (entry.isIntersecting) {
+                            visibleControllers.add(controller);
+                        } else {
+                            visibleControllers.delete(controller);
+                            if (activeController === controller) {
+                                controller.stop(true);
+                                activeController = null;
+                            }
+                            if (pendingController === controller) {
+                                clearPendingFocus();
+                            }
+                        }
+                    });
+                    scheduleMobileFocusCheck();
+                },
+                { threshold: [0, 0.25, 0.5, 0.75, 1] }
+            );
+
+            cardControllers.forEach(({ card }) => mobileObserver.observe(card));
+
+            window.addEventListener('scroll', () => {
+                if (visibleControllers.size > 0 && openProjectId === null && !document.hidden) {
+                    scheduleMobileFocusCheck();
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                if (visibleControllers.size > 0 && openProjectId === null && !document.hidden) {
+                    scheduleMobileFocusCheck();
+                }
+            }, { passive: true });
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                pauseAllHoverVideos();
+            } else if (openProjectId === null) {
+                scheduleMobileFocusCheck();
+            }
+        });
+
+        const handleReducedMotionChange = (e) => {
+            if (e.matches) {
+                pauseAllHoverVideos();
+            } else if (openProjectId === null) {
+                scheduleMobileFocusCheck();
+            }
+        };
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+        } else if (typeof reducedMotionQuery.addListener === 'function') {
+            reducedMotionQuery.addListener(handleReducedMotionChange);
+        }
+
         // Add click event listeners to project triggers
         document.querySelectorAll('[data-project-trigger]').forEach(trigger => {
             trigger.addEventListener('click', () => {
@@ -1382,11 +2379,21 @@ const discarded =  [
             });
         }
         
-        // Escape key to close modal
+        // Escape closes modal, arrow keys navigate the gallery
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal();
+                return;
             }
+
+            if (openProjectId === null) return;
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+            const project = projects.find(p => p.id === openProjectId);
+            if (!project || !project.gallery || project.gallery.length < 2) return;
+
+            e.preventDefault();
+            navigateGallery(openProjectId, e.key === 'ArrowLeft' ? -1 : 1);
         });
     });
 </script>
