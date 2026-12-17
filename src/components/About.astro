@@ -85,11 +85,15 @@
 
     .contact-bar a {
         text-decoration: none;
-        color: black;
+        color: var(--lamp-ink, #241910);
         transition: 0.4s;
     }
 
     .contact-bar a:hover {
+        color: var(--lamp-ink-soft, #5a4632);
+    }
+
+    :global(.dark) .contact-bar a:hover {
         color: #808080;
     }
 

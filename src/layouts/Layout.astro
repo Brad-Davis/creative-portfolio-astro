@@ -15,14 +15,17 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#000000" />
+		<meta name="theme-color" content="#000000" id="theme-color-meta" />
 		<title>{title}</title>
 	</head>
 	<body class="dark">
 		<script is:inline>
 			try {
 				const saved = localStorage.getItem('darkMode');
-				document.body.classList.toggle('dark', saved === null ? true : saved === 'true');
+				const isDark = saved === null ? true : saved === 'true';
+				document.body.classList.toggle('dark', isDark);
+				const meta = document.getElementById('theme-color-meta');
+				if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ebe6de');
 			} catch {
 				document.body.classList.add('dark');
 			}
@@ -39,7 +42,7 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 
 
 
-	@import url('https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&display=swap');
+	@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500&display=swap');
 
 	@font-face {
 		font-family: 'ManifontGroteskBook';
@@ -52,24 +55,75 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 		margin: 0;
 		width: 100%;
 		height: 100%;
+		scrollbar-gutter: stable;
 	}
 
 	body {
+		--lamp-ink: #1c1a17;
+		--lamp-ink-soft: #6b6560;
+		--lamp-paper: #f0ebe3;
+		--lamp-glow: #fff4e0;
+		--lamp-ember: #9a7a52;
+
 		margin: 0;
 		font-family: 'ManifontGroteskBook', serif;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
-		background-color: white;
+		/* Quiet plaster wall + a single lamp in the top-right corner */
+		background-color: #ebe6de;
+		background-image:
+			radial-gradient(ellipse 55% 48% at 96% 4%, rgba(255, 236, 200, 0.55) 0%, rgba(255, 228, 185, 0.18) 35%, transparent 62%),
+			radial-gradient(ellipse 70% 60% at 100% 0%, rgba(255, 248, 235, 0.35) 0%, transparent 55%),
+			linear-gradient(165deg, #f3efe8 0%, #ebe6de 45%, #e2ddd4 100%);
+		background-attachment: fixed;
 		font-weight: lighter !important;
-		color: black;
+		color: var(--lamp-ink);
 		width: 100%;
 		height: 100%;
 		transition: background-color 0.3s ease, color 0.3s ease;
 	}
 
+	/* Wall plaster grain */
+	body:not(.dark)::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 9997;
+		background-image:
+			url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+		background-size: 280px 280px;
+		background-repeat: repeat;
+		mix-blend-mode: multiply;
+		opacity: 0.22;
+	}
+
+	/* Soft shade away from the corner lamp */
+	body:not(.dark)::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 9998;
+		background: radial-gradient(
+			ellipse 90% 80% at 94% 4%,
+			transparent 18%,
+			rgba(50, 42, 34, 0.03) 48%,
+			rgba(42, 36, 30, 0.08) 100%
+		);
+		transition: opacity 0.3s ease;
+	}
+
 	body.dark {
 		background-color: black;
+		background-image: none;
 		color: white;
+	}
+
+	body.dark::before,
+	body.dark::after {
+		opacity: 0;
+		visibility: hidden;
 	}
 	
 
@@ -147,7 +201,15 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 	}
 
 	h1, h2, h3 {
-		font-weight: lighter;
+		font-family: 'Sora', sans-serif;
+		font-weight: 400;
+		letter-spacing: -0.02em;
+	}
+
+	/* TEMP: strip all rounded corners */
+	*, *::before, *::after {
+		border-radius: 0 !important;
+		clip-path: none !important;
 	}
 
 	h5 {
@@ -175,7 +237,6 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 	}
 
 	.lightswitch {
-		width: 100px;
 		cursor: pointer;
 		width: 250px;
 		margin: auto;
@@ -183,10 +244,17 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 		padding: 75px;
 		background: transparent;
 		background-color: transparent;
+		flex-shrink: 0;
 	}
 
 	.lightswitch img {
+		display: block;
 		width: 100%;
+		height: auto;
+		/* Lock frame so on.jpg / off.jpg size differences don't reflow the header */
+		aspect-ratio: 174 / 290;
+		object-fit: contain;
+		object-position: center;
 		-webkit-tap-highlight-color: transparent;
 	}
 
@@ -219,17 +287,21 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 		text-decoration: none;
 		transition: color 0.3s;
 		position: relative;
-		color: black;
+		color: var(--lamp-ink);
 		border-bottom: 2px solid transparent;
 	}
 
 	nav a:hover {
-		color: #808080 !important;
+		color: var(--lamp-ink-soft) !important;
 		transform: scale(1.1);
 	}
 
 	.dark nav a {
 		color: white;
+	}
+
+	.dark nav a:hover {
+		color: #808080 !important;
 	}
 
 	@media (max-width: 768px) {
@@ -263,9 +335,11 @@ const { title = "BCD-ROM", description = "Bradley CD AKA BCD-ROM is a creative t
 		}
 
 		.lightswitch-bottom .lightswitch img {
+			width: 120px;
 			max-width: 120px;
-			width: auto;
 			height: auto;
+			aspect-ratio: 174 / 290;
+			object-fit: contain;
 			-webkit-tap-highlight-color: transparent;
 		}
 

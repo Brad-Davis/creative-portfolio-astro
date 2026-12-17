@@ -33,7 +33,7 @@ const projects = [
     {
         id: -9,
         title: 'RECURRENCE',
-        roleTitle: 'Co-creator',
+        roleTitle: 'Co-creator/Artist',
         techUsed: 'TouchDesigner, EEG Biosensing, Ableton, Reactive Score, Projection, Lighting Design',
         links: [
             { link: 'https://studiodyanjong.com/#recurrence', text: 'Studio Dyan Jong' },
@@ -45,10 +45,10 @@ const projects = [
         I co-created the piece with Dyan Jong. The headset streams live EEG data into TouchDesigner, which drives both the projected light structure and a score that moves with the reading, so light and sound are being written by the same signal at the same moment and no two visitors encounter the same work. The music was composed with Lucy Yao.
         <br><br>
         Dyan Jong makes light installation art endemic to Los Angeles, repurposing film lights into large-scale immersive temporalities. The instruments are never hidden but kept openly present, a nod to her origins as an image-maker in music and entertainment and an acknowledgment of their role in manufacturing Hollywood "movie magic." Light stops being a tool for making an image to be consumed and becomes a lived experience instead, one the audience encounters and documents itself inside of, as both consumer and creator.`,
-        imageUrl: '/img/recurrence.mp4',
+        imageUrl: '/img/recurrence.MOV',
         posterUrl: '/img/recurrence.jpg',
         gallery: [
-            { original: '/img/recurrence.mp4', type: 'video' },
+            { original: '/img/recurrence.MOV', type: 'video' },
         ],
         verticalVideo: {
             original: '/img/recurrenceReel.mp4',
@@ -607,7 +607,7 @@ const discarded =  [
         width: 100%;
         text-align: left;
         cursor: pointer;
-        color: black;
+        color: var(--lamp-ink, #241910);
     }
 
     :global(.dark) .project-card {
@@ -618,9 +618,9 @@ const discarded =  [
         .project-card:hover {
             transform: translateY(-10px);
             box-shadow: 
-                0 10px 25px rgba(0, 0, 0, 0.15),
-                0 20px 40px rgba(0, 0, 0, 0.08),
-                0 0 0 1px rgba(0, 0, 0, 0.05);
+                0 10px 28px rgba(60, 35, 12, 0.22),
+                0 22px 44px rgba(90, 55, 20, 0.14),
+                0 0 0 1px rgba(80, 50, 20, 0.08);
         }
 
         :global(.dark) .project-card:hover {
@@ -710,14 +710,18 @@ const discarded =  [
     }
 
     .modal-content {
-        background: white;
+        background: #f0ebe3;
+        background-image:
+            radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 240, 210, 0.4) 0%, transparent 55%),
+            linear-gradient(180deg, #f4f0e9 0%, #ebe6de 100%);
         border-radius: 12px;
         width: 90%;
         max-width: 1200px;
         max-height: 90%;
         overflow-y: scroll;
         position: relative;
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        color: var(--lamp-ink, #1c1a17);
+        box-shadow: 0 25px 50px rgba(30, 24, 18, 0.35);
     }
 
     /* Custom scrollbar for modal content */
@@ -787,8 +791,8 @@ const discarded =  [
     }
 
     .modal-close:hover {
-        background: rgba(0, 0, 0, 0.1);
-        color: #333;
+        background: rgba(60, 35, 12, 0.12);
+        color: var(--lamp-ink, #241910);
     }
 
     :global(.dark) .modal-close {
@@ -813,7 +817,7 @@ const discarded =  [
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #f8f9fa;
+        background: rgba(55, 45, 35, 0.04);
     }
 
     :global(.dark) .modal-left {
@@ -832,7 +836,7 @@ const discarded =  [
     }
 
     .modal-right h4 {
-        color: #666;
+        color: var(--lamp-ink-soft, #5a4632);
         margin-bottom: 20px;
         font-weight: normal;
     }
@@ -847,7 +851,7 @@ const discarded =  [
 
     .modal-tech h5 {
         margin-bottom: 5px;
-        color: #333;
+        color: var(--lamp-ink, #241910);
     }
 
     .modal-top-info {
@@ -917,7 +921,7 @@ const discarded =  [
 
     .modal-links h5 {
         margin-bottom: 10px;
-        color: #333;
+        color: var(--lamp-ink, #241910);
     }
 
     :global(.dark) .modal-links h5 {
@@ -930,12 +934,12 @@ const discarded =  [
     }
 
     :global(.modal-links a) {
-        color: black !important;
+        color: var(--lamp-ink, #241910) !important;
         transition: color 0.3s;
     }
 
     :global(.modal-links a:hover) {
-        color: #0056b3 !important;
+        color: var(--lamp-ember, #c4924a) !important;
     }
 
     :global(.dark) :global(.modal-links a) {
